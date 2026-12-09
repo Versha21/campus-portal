@@ -2056,3 +2056,240 @@ body.dark .modal-close {
     }
 
 }
+
+
+/* ================= PORTAL EXTENSIONS (AUTH SIGNUP, PROFILE FORMS, FAQ, ADMIN) ================= */
+
+.auth-mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 4px;
+    background: #f3f3fa;
+    border-radius: 12px;
+}
+
+.auth-tab {
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.auth-tab.active {
+    background: white;
+    color: var(--primary);
+    box-shadow: 0 3px 10px rgba(38, 39, 73, .07);
+}
+
+.auth-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.auth-switch-text {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.auth-switch-text .text-button {
+    font-size: 12px;
+    margin-left: 4px;
+}
+
+.profile-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.profile-form {
+    text-align: left;
+    margin-top: 16px;
+}
+
+.event-register:disabled {
+    background: #cfd2df;
+    color: #5b6075;
+    cursor: not-allowed;
+}
+
+.complaint-details-btn {
+    background: transparent;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 700;
+    text-align: left;
+    padding: 4px 0;
+}
+
+.complaint-details-btn:hover {
+    text-decoration: underline;
+}
+
+.help-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.help-actions .secondary-btn {
+    margin-top: 0;
+}
+
+.help-mail-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.faq-list {
+    display: grid;
+    gap: 10px;
+}
+
+.faq-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+    background: var(--card);
+}
+
+.faq-item summary {
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--text);
+}
+
+.faq-item p {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.admin-list {
+    display: grid;
+    gap: 12px;
+}
+
+.admin-item {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px;
+    background: var(--card);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.admin-item-info {
+    flex: 1;
+    min-width: 220px;
+}
+
+.admin-item-info strong {
+    display: block;
+    font-size: 13px;
+}
+
+.admin-item-info small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.admin-item-info p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+.admin-item-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.admin-btn {
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #efecff;
+    color: var(--primary);
+}
+
+.admin-btn.danger {
+    background: #ffe9ec;
+    color: #d63c4f;
+}
+
+.admin-complaint-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.admin-complaint-controls select {
+    width: auto;
+    min-width: 140px;
+    padding: 8px 10px;
+    font-size: 11px;
+}
+
+.admin-complaint-controls input {
+    flex: 1;
+    min-width: 180px;
+    padding: 8px 10px;
+    font-size: 11px;
+}
+
+.loading-state,
+.empty-state {
+    padding: 26px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+body.dark .auth-mode-tabs {
+    background: #23273a;
+}
+
+body.dark .auth-tab.active {
+    background: var(--card);
+}
+
+body.dark .event-register:disabled {
+    background: #2b3044;
+    color: #7d839e;
+}
+
+body.dark .admin-btn {
+    background: #292449;
+}
+
+body.dark .admin-btn.danger {
+    background: #3d2129;
+    color: #ff7a89;
+}

@@ -92,13 +92,18 @@
 
         <div class="login-card">
 
-            <div class="login-avatar">👋</div>
+            <div class="login-avatar" id="authCardAvatar">👋</div>
 
-            <h2>Welcome back</h2>
+            <h2 id="authCardTitle">Welcome back</h2>
 
-            <p class="muted">
+            <p class="muted" id="authCardSubtitle">
                 Login to access your campus dashboard.
             </p>
+
+            <div class="auth-mode-tabs">
+                <button type="button" class="auth-tab active" id="showLoginTab">Login</button>
+                <button type="button" class="auth-tab" id="showRegisterTab">Sign Up</button>
+            </div>
 
             <form id="loginForm">
 
@@ -144,10 +149,89 @@
 
             </form>
 
+            <form id="registerForm" hidden>
+
+                <label>Full Name</label>
+
+                <div class="input-group">
+                    <span>👤</span>
+                    <input
+                        id="regName"
+                        type="text"
+                        placeholder="Your full name"
+                        required
+                    >
+                </div>
+
+                <label>Email</label>
+
+                <div class="input-group">
+                    <span>✉️</span>
+                    <input
+                        id="regEmail"
+                        type="email"
+                        placeholder="name@campus.edu"
+                        required
+                    >
+                </div>
+
+                <label>Password</label>
+
+                <div class="input-group">
+                    <span>🔒</span>
+                    <input
+                        id="regPassword"
+                        type="password"
+                        placeholder="Minimum 6 characters"
+                        minlength="6"
+                        required
+                    >
+                    <button
+                        type="button"
+                        id="toggleRegPassword"
+                        class="show-password"
+                    >
+                        Show
+                    </button>
+                </div>
+
+                <div class="auth-two-col">
+                    <div>
+                        <label>Department</label>
+                        <input
+                            id="regDepartment"
+                            type="text"
+                            placeholder="e.g. CSE"
+                        >
+                    </div>
+                    <div>
+                        <label>Year</label>
+                        <input
+                            id="regYear"
+                            type="text"
+                            placeholder="e.g. 2nd Year"
+                        >
+                    </div>
+                </div>
+
+                <button class="primary-btn login-btn" type="submit">
+                    Create Account
+                    <span>→</span>
+                </button>
+
+                <p id="registerMessage" class="form-message"></p>
+
+            </form>
+
+            <p class="auth-switch-text">
+                <span id="authSwitchPrompt">New to Campus Connect?</span>
+                <button type="button" class="text-button" id="authSwitchBtn">Register instantly</button>
+            </p>
+
             <div class="demo-login">
                 <strong>Demo Login</strong>
-                <span>student@campus.edu</span>
-                <span>123456</span>
+                <span>Student: student@campus.edu / 123456</span>
+                <span>Admin: admin@campus.edu / admin123</span>
             </div>
 
         </div>
@@ -192,7 +276,7 @@
             <button class="nav-item" data-page="notices">
                 <span>📢</span>
                 <span>Notices</span>
-                <b>4</b>
+                <b id="sidebarNoticesCount">0</b>
             </button>
 
             <button class="nav-item" data-page="events">
@@ -224,6 +308,11 @@
                 <span>Help & Support</span>
             </button>
 
+            <button class="nav-item" data-page="admin" id="adminNavItem" hidden>
+                <span>🛡️</span>
+                <span>Admin Panel</span>
+            </button>
+
         </nav>
 
         <div class="sidebar-bottom">
@@ -239,11 +328,11 @@
 
             <div class="sidebar-profile">
 
-                <div class="avatar">VD</div>
+                <div class="avatar" id="sidebarAvatar">CC</div>
 
                 <div class="sidebar-profile-info">
-                    <strong>Versha Dewangan</strong>
-                    <small>Student • CSE</small>
+                    <strong id="sidebarUserName">Campus User</strong>
+                    <small id="sidebarUserRole">Student</small>
                 </div>
 
                 <button id="sidebarProfileBtn">
@@ -278,7 +367,7 @@
                     </span>
 
                     <h2 id="pageTitle">
-                        Good morning, Versha 👋
+                        Welcome 👋
                     </h2>
                 </div>
 
@@ -327,13 +416,13 @@
                         id="profileButton"
                     >
 
-                        <div class="avatar">
-                            VD
+                        <div class="avatar" id="topbarAvatar">
+                            CC
                         </div>
 
                         <div class="profile-name">
-                            <strong>Versha Dewangan</strong>
-                            <small>Student</small>
+                            <strong id="topbarUserName">Campus User</strong>
+                            <small id="topbarUserRole">Student</small>
                         </div>
 
                         <span>⌄</span>
@@ -440,9 +529,9 @@
 
                         <div>
                             <small>New Notices</small>
-                            <strong id="statNotices">4</strong>
-                            <span class="positive">
-                                +2 this week
+                            <strong id="statNotices">0</strong>
+                            <span class="positive" id="statNoticesSub">
+                                Updated live
                             </span>
                         </div>
 
@@ -456,9 +545,9 @@
 
                         <div>
                             <small>Upcoming Events</small>
-                            <strong id="statEvents">6</strong>
-                            <span class="positive">
-                                3 this weekend
+                            <strong id="statEvents">0</strong>
+                            <span class="positive" id="statEventsSub">
+                                Open for registration
                             </span>
                         </div>
 
@@ -472,9 +561,9 @@
 
                         <div>
                             <small>My Complaints</small>
-                            <strong id="statComplaints">2</strong>
-                            <span>
-                                1 in progress
+                            <strong id="statComplaints">0</strong>
+                            <span id="statComplaintsSub">
+                                0 in progress
                             </span>
                         </div>
 
@@ -488,9 +577,9 @@
 
                         <div>
                             <small>Study Resources</small>
-                            <strong>18</strong>
+                            <strong id="statResources">0</strong>
                             <span class="positive">
-                                Updated today
+                                Ready to open
                             </span>
                         </div>
 
@@ -773,17 +862,17 @@
 
                     <div class="mini-stat">
                         <small>Total</small>
-                        <strong id="complaintTotal">2</strong>
+                        <strong id="complaintTotal">0</strong>
                     </div>
 
                     <div class="mini-stat">
                         <small>Pending</small>
-                        <strong id="complaintPending">1</strong>
+                        <strong id="complaintPending">0</strong>
                     </div>
 
                     <div class="mini-stat">
                         <small>In Progress</small>
-                        <strong id="complaintProgress">1</strong>
+                        <strong id="complaintProgress">0</strong>
                     </div>
 
                     <div class="mini-stat">
@@ -885,7 +974,7 @@
                         <span>SUPPORT</span>
                         <h1>Help & Support</h1>
                         <p>
-                            Need help? Find answers and contact campus support.
+                            Find answers to common questions and reach campus support.
                         </p>
                     </div>
 
@@ -894,16 +983,16 @@
                 <div class="help-grid">
 
                     <div class="help-card">
-                        <span>💬</span>
-                        <h3>Student Support</h3>
+                        <span>🏛️</span>
+                        <h3>Student Helpdesk</h3>
                         <p>
-                            Get assistance for common student issues.
+                            Admin Block, Ground Floor (Mon–Fri, 9:00 AM – 5:00 PM) • Ext. 1042
                         </p>
                         <button
                             class="secondary-btn"
-                            onclick="showToast('Support chat opened','💬')"
+                            data-action="complaint"
                         >
-                            Start Chat
+                            Submit a Complaint
                         </button>
                     </div>
 
@@ -913,29 +1002,100 @@
                         <p>
                             campus-support@campus.edu
                         </p>
-                        <button
-                            class="secondary-btn"
-                            id="copySupport"
-                        >
-                            Copy Email
-                        </button>
+                        <div class="help-actions">
+                            <button
+                                class="secondary-btn"
+                                id="copySupport"
+                            >
+                                Copy Email
+                            </button>
+                            <a
+                                class="secondary-btn help-mail-link"
+                                href="mailto:campus-support@campus.edu"
+                            >
+                                Send Email
+                            </a>
+                        </div>
                     </div>
 
                     <div class="help-card">
                         <span>❓</span>
-                        <h3>FAQ</h3>
+                        <h3>Frequently Asked Questions</h3>
                         <p>
-                            Find answers to frequently asked questions.
+                            Browse answers about notices, event seats, complaints, and account settings.
                         </p>
                         <button
                             class="secondary-btn"
-                            onclick="showToast('FAQ opened','❓')"
+                            id="toggleFaqBtn"
                         >
-                            View FAQ
+                            Show FAQs
                         </button>
                     </div>
 
                 </div>
+
+                <div class="panel" id="faqSection">
+                    <div class="panel-header">
+                        <div>
+                            <span>FAQ</span>
+                            <h3>Common Questions</h3>
+                        </div>
+                    </div>
+
+                    <div class="faq-list">
+                        <details class="faq-item" open>
+                            <summary>How do I register or cancel an event seat?</summary>
+                            <p>Go to the Events page and click <strong>Register</strong> on any event with available seats. Click <strong>Registered ✓</strong> again if you want to cancel and free up your seat.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>How can I track the status of my submitted complaint?</summary>
+                            <p>Open the Complaints page to view live status badges (Pending, In Progress, Resolved) and any remarks posted by the campus administration.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>How do I update my department, year, or password?</summary>
+                            <p>Click your profile menu in the top-right corner, select <strong>My Profile</strong>, and use the Edit Profile or Change Password tabs.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Who should I contact for urgent hostel or Wi-Fi issues?</summary>
+                            <p>Submit a complaint under the <strong>Hostel</strong> or <strong>Wi-Fi</strong> category, or email <strong>campus-support@campus.edu</strong> with your room and department details.</p>
+                        </details>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ADMIN PANEL -->
+            <section
+                class="page"
+                id="page-admin"
+            >
+
+                <div class="page-heading page-heading-row">
+                    <div>
+                        <span>ADMINISTRATION</span>
+                        <h1>Admin Control Panel</h1>
+                        <p>
+                            Manage campus notices, events, announcements, resources, and student complaints.
+                        </p>
+                    </div>
+
+                    <button class="primary-btn" id="adminAddBtn" hidden>
+                        + Add Item
+                    </button>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="filter-pills" id="adminTabs">
+                        <button class="filter-pill active" data-admin-tab="complaints">Complaints</button>
+                        <button class="filter-pill" data-admin-tab="notices">Notices</button>
+                        <button class="filter-pill" data-admin-tab="events">Events</button>
+                        <button class="filter-pill" data-admin-tab="announcements">Announcements</button>
+                        <button class="filter-pill" data-admin-tab="resources">Resources</button>
+                    </div>
+                </div>
+
+                <div class="panel" id="adminPanelContent"></div>
 
             </section>
 
@@ -1061,8 +1221,8 @@
             ×
         </button>
 
-        <div class="big-avatar">
-            VD
+        <div class="big-avatar" id="profileModalAvatar">
+            CC
         </div>
 
         <span class="modal-label">
@@ -1070,38 +1230,113 @@
         </span>
 
         <h2 id="profileModalName">
-            Versha Dewangan
+            Campus User
         </h2>
 
-        <p>
-            B.Tech CSE • Student
+        <p id="profileModalSubtitle">
+            Student
         </p>
 
-        <div class="profile-details">
-
-            <div>
-                <small>Email</small>
-                <strong>student@campus.edu</strong>
-            </div>
-
-            <div>
-                <small>Semester</small>
-                <strong>4th Semester</strong>
-            </div>
-
-            <div>
-                <small>Department</small>
-                <strong>Computer Science</strong>
-            </div>
-
-            <div>
-                <small>Status</small>
-                <strong class="active-text">
-                    Active
-                </strong>
-            </div>
-
+        <div class="profile-tabs" id="profileTabs">
+            <button type="button" class="filter-pill active" data-profile-tab="view">Details</button>
+            <button type="button" class="filter-pill" data-profile-tab="edit">Edit Profile</button>
+            <button type="button" class="filter-pill" data-profile-tab="password">Password</button>
         </div>
+
+        <div id="profileViewPane">
+            <div class="profile-details" id="profileDetailsGrid"></div>
+        </div>
+
+        <form id="profileEditForm" class="profile-form" hidden>
+            <label>Full Name</label>
+            <input id="editProfileName" type="text" required minlength="2">
+
+            <label>Department</label>
+            <input id="editProfileDept" type="text" placeholder="e.g. Computer Science">
+
+            <label>Year / Semester</label>
+            <input id="editProfileYear" type="text" placeholder="e.g. 2nd Year">
+
+            <label>Phone</label>
+            <input id="editProfilePhone" type="text" placeholder="e.g. 9876543210">
+
+            <button class="primary-btn full-btn" type="submit">Save Profile →</button>
+            <p class="form-message" id="profileEditMessage"></p>
+        </form>
+
+        <form id="passwordChangeForm" class="profile-form" hidden>
+            <label>Current Password</label>
+            <input id="currentPasswordInput" type="password" required>
+
+            <label>New Password</label>
+            <input id="newPasswordInput" type="password" minlength="6" required>
+
+            <label>Confirm New Password</label>
+            <input id="confirmPasswordInput" type="password" minlength="6" required>
+
+            <button class="primary-btn full-btn" type="submit">Update Password →</button>
+            <p class="form-message" id="passwordChangeMessage"></p>
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= NOTICE / DETAIL MODAL ================= -->
+<div
+    class="modal"
+    id="detailModal"
+>
+
+    <div class="modal-card profile-modal">
+
+        <button
+            class="modal-close"
+            data-close="detailModal"
+        >
+            ×
+        </button>
+
+        <div class="big-avatar" id="detailModalIcon">📢</div>
+
+        <span class="modal-label" id="detailModalCategory">NOTICE</span>
+
+        <h2 id="detailModalTitle">Title</h2>
+
+        <p id="detailModalSubtitle">Date</p>
+
+        <div class="profile-details" id="detailModalBody"></div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= ADMIN CRUD MODAL ================= -->
+<div
+    class="modal"
+    id="adminModal"
+>
+
+    <div class="modal-card">
+
+        <button
+            class="modal-close"
+            data-close="adminModal"
+        >
+            ×
+        </button>
+
+        <span class="modal-label">ADMINISTRATION</span>
+
+        <h2 id="adminModalTitle">Manage Item</h2>
+
+        <form id="adminModalForm">
+            <div id="adminModalFields"></div>
+            <button class="primary-btn full-btn" type="submit" id="adminModalSubmit">Save →</button>
+            <p class="form-message" id="adminModalMessage"></p>
+        </form>
 
     </div>
 
@@ -1176,6 +1411,7 @@
 </div>
 
 
+<script src="api.js"></script>
 <script src="script.js"></script>
 
 </body>

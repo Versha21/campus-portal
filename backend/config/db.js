@@ -1,21 +1,42 @@
-const mysql = require("mysql2");
+const dns = require("dns");
+const mongoose = require("mongoose");
 
-const db = mysql.createConnection({
-    host: "localhost",
-    user: "root",
-    password: process.env.DB_PASSWORD,
-    database: "campus_connect",
-    port: 3306,
-    allowPublicKeyRetrieval: true
-});
+const FALLBACK_DNS_SERVERS = ["8.8.8.8", "1.1.1.1"];
 
-db.connect((err) => {
-    if (err) {
-        console.log("Database connection failed:", err.message);
-        return;
+const connectDB = async () => {
+    const uri = process.env.MONGO_URI;
+
+    if (!uri || typeof uri !== "string" || !uri.trim()) {
+        console.error("MongoDB connection failed: MONGO_URI is not set in environment variables.");
+        process.exit(1);
     }
 
-    console.log("MySQL Database Connected!");
-});
+    const trimmedUri = uri.trim();
 
-module.exports = db;
+    try {
+        await mongoose.connect(trimmedUri);
+        console.log("MongoDB connected");
+    } catch (error) {
+        const isSrvDnsError =
+            trimmedUri.startsWith("mongodb+srv://") &&
+            (error.syscall === "querySrv" || /querySrv/i.test(error.message));
+
+        if (isSrvDnsError) {
+            try {
+                // Retry with public DNS servers when local/system resolver rejects SRV lookups
+                dns.setServers(FALLBACK_DNS_SERVERS);
+                await mongoose.connect(trimmedUri);
+                console.log("MongoDB connected");
+                return;
+            } catch (retryError) {
+                console.error("MongoDB connection failed:", retryError.message);
+                process.exit(1);
+            }
+        }
+
+        console.error("MongoDB connection failed:", error.message);
+        process.exit(1);
+    }
+};
+
+module.exports = connectDB;

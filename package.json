@@ -1,0 +1,12 @@
+{
+  "name": "campus-connect",
+  "version": "1.0.0",
+  "description": "Campus Connect - Student Campus Portal",
+  "private": true,
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/node_modules/nodemon/bin/nodemon.js backend/server.js --watch backend",
+    "seed": "node backend/seed/seed.js",
+    "install:backend": "npm --prefix backend install"
+  }
+}
